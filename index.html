@@ -369,6 +369,21 @@
             },
 
         },
+        mounted: function() {
+    fetch('http://localhost:3000/lessons')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to load lessons');
+            }
+            return response.json();
+        })
+        .then(data => {
+            this.products = data;
+        })
+        .catch(error => {
+            console.log('Error loading lessons:', error);
+        });
+},
 
         methods: {
 
@@ -426,13 +441,47 @@
                 this.showProduct = !this.showProduct;
             },
 
-            // SUBMIT ORDER
-            submitForm: function() {
-                if (!this.canPlaceOrder) return;
-                alert('Order submitted!');
-            }
+           
+submitForm: function() {
+    if (!this.canPlaceOrder) return;
 
+    var items = this.products
+        .filter(product => this.cartCount(product.id) > 0)
+        .map(product => ({
+            id: product.id,
+            quantity: this.cartCount(product.id)
+        }));
+
+    var orderData = {
+        firstName: this.order.firstName,
+        lastName: this.order.lastName,
+        phone: this.order.phone,
+        items: items
+    };
+
+    fetch('http://localhost:3000/orders', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
         },
+        body: JSON.stringify(orderData)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Order could not be saved');
+        }
+        return response.json();
+    })
+    .then(data => {
+        alert('Booking Submitted!');
+        console.log('Saved order:', data);
+    })
+    .catch(error => {
+        alert('Booking failed. Please try again.');
+        console.log(error);
+    });
+}
+
 
         computed: {
 
