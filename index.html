@@ -370,7 +370,9 @@
 
         },
         mounted: function() {
-    fetch('http://localhost:3000/lessons')
+    
+fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
+
         .then(response => {
             if (!response.ok) {
                 throw new Error('Failed to load lessons');
@@ -459,7 +461,9 @@ submitForm: function() {
         items: items
     };
 
-    fetch('http://localhost:3000/orders', {
+    
+fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
+
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
