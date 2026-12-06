@@ -461,7 +461,9 @@ submitForm: function() {
         items: items
     };
 
-    
+   
+var orderSaved = false;
+ 
 fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
 
         method: 'POST',
@@ -477,8 +479,12 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
         return response.json();
     })
    
+
 .then(data => {
+    orderSaved = true;
     console.log('Saved order:', data);
+
+    
 
     // Use PUT to synchronize the lesson availability.
     const updates = data.updatedLessons.map(lesson => {
@@ -494,8 +500,15 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
                     availableInventory: lesson.availableInventory
                 })
             }
-        );
+  
+            ).then(response => {
+            if (!response.ok) {
+                throw new Error('PUT update failed');
+            }
+            return response.json();
+        });
     });
+
 
     return Promise.all(updates).then(() => {
         alert('Booking Submitted!');
@@ -516,10 +529,24 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
     });
 })
 
-    .catch(error => {
+   
+.catch(error => {
+    console.log(error);
+
+    if (orderSaved) {
+        alert('Booking Submitted! Please refresh to see the latest availability.');
+        this.cart = [];
+        this.showProduct = true;
+        this.order = {
+            firstName: '',
+            lastName: '',
+            phone: ''
+        };
+    } else {
         alert('Booking failed. Please try again.');
-        console.log(error);
-    });
+    }
+});
+
 },
         },
 
