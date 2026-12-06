@@ -1,4 +1,19 @@
 
+.lesson-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.lesson-search input {
+    padding: 12px;
+    border: 1px solid #800020;
+    border-radius: 10px;
+    background: #FFF9EC;
+    flex: 1;
+    min-width: 0;
+}
+
 /* Snoopy Learning School logo */
 .site-logo {
     width: 250px;
