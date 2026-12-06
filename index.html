@@ -64,6 +64,21 @@
 
                 <h2>Available lessons</h2>
 
+                <div class="lesson-search">
+                    <input
+                        type="text"
+                        v-model="searchText"
+                        placeholder="Search for lessons...">
+                
+                    <button v-on:click="searchLessons">
+                        Search
+                    </button>
+                
+                    <button v-on:click="clearSearch">
+                        Clear
+                    </button>
+                </div>
+                
 <div class="sorting-controls">
 
     <label>Sort by:</label>
@@ -359,6 +374,8 @@
 
         sortBy: 'title',
         sortOrder: 'asc',
+        searchText: '',
+
 
 
             order: {
@@ -388,6 +405,28 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
 },
 
         methods: {
+
+searchLessons: function() {
+    fetch('https://m01033520-snoopylearningschool.onrender.com/search?q='
+        + encodeURIComponent(this.searchText))
+        .then(response => response.json())
+        .then(data => {
+            this.products = data;
+        })
+        .catch(error => console.log(error));
+},
+
+clearSearch: function() {
+    this.searchText = '';
+
+    fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
+        .then(response => response.json())
+        .then(data => {
+            this.products = data;
+        })
+        .catch(error => console.log(error));
+},
+
 
             // ADD PRODUCT TO CART
             addToCart: function(product) {
