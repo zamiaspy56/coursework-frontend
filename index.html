@@ -250,7 +250,7 @@
                 </button>
                 <p v-if="!canPlaceOrder" class="validation-note">
                     Add a product, then enter your first name, last name (letters only),
-                    and phone number (numbers only).
+                    and phone number (min 10 digits, numbers only).
                 </p>
 
 
@@ -618,7 +618,7 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
             // DISABLE ORDER UNTIL THE CART, NAME AND PHONE ARE VALID
             canPlaceOrder: function() {
                 var lettersOnly = /^[A-Za-z]+$/;
-                var numbersOnly = /^[0-9]{11}$/;
+                var numbersOnly = /^[0-9]{10}$/;
                 return this.cart.length > 0 &&
                     lettersOnly.test(this.order.firstName) &&
                     lettersOnly.test(this.order.lastName) &&
