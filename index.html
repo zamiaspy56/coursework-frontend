@@ -476,10 +476,46 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
         }
         return response.json();
     })
-    .then(data => {
+   
+.then(data => {
+    console.log('Saved order:', data);
+
+    // Use PUT to synchronize the lesson availability.
+    const updates = data.updatedLessons.map(lesson => {
+        return fetch(
+            'https://m01033520-snoopylearningschool.onrender.com/lessons/' + lesson.id,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    syncInventory: true,
+                    availableInventory: lesson.availableInventory
+                })
+            }
+        );
+    });
+
+    return Promise.all(updates).then(() => {
         alert('Booking Submitted!');
-        console.log('Saved order:', data);
-    })
+        this.cart = [];
+        this.showProduct = true;
+        this.order = {
+            firstName: '',
+            lastName: '',
+            phone: ''
+        };
+
+        // Reload lesson availability from MongoDB.
+        return fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
+            .then(response => response.json())
+            .then(lessons => {
+                this.products = lessons;
+            });
+    });
+})
+
     .catch(error => {
         alert('Booking failed. Please try again.');
         console.log(error);
