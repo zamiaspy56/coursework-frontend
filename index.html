@@ -78,7 +78,20 @@
                         Clear
                     </button>
                 </div>
+
+                <div class="teacher-filter">
+                    <label for="teacher">Choose a Teacher:</label>
                 
+                    <select id="teacher" v-model="selectedTeacher">
+                        <option value="">All Teachers</option>
+                        <option v-for="teacher in teachers"
+                                v-bind:key="teacher._id"
+                                v-bind:value="teacher._id">
+                            {{ teacher.firstName }} {{ teacher.lastName }}
+                        </option>
+                    </select>
+                </div>
+                                
 <div class="sorting-controls">
 
     <label>Sort by:</label>
@@ -375,6 +388,10 @@
         sortBy: 'title',
         sortOrder: 'asc',
         searchText: '',
+        searchResults: null,
+
+        teachers: [],
+        selectedTeacher: '',
 
 
 
@@ -387,6 +404,14 @@
 
         },
         mounted: function() {
+
+fetch('https://m01033520-snoopylearningschool.onrender.com/teachers')
+    .then(response => response.json())
+    .then(data => {
+        this.teachers = data;
+    })
+    .catch(error => console.log('Error loading teachers:', error));
+
     
 fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
 
@@ -411,21 +436,19 @@ searchLessons: function() {
         + encodeURIComponent(this.searchText))
         .then(response => response.json())
         .then(data => {
-            this.products = data;
+            this.searchResults = data;
         })
         .catch(error => console.log(error));
 },
+
 
 clearSearch: function() {
     this.searchText = '';
-
-    fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
-        .then(response => response.json())
-        .then(data => {
-            this.products = data;
-        })
-        .catch(error => console.log(error));
+    this.searchResults = null;
 },
+
+
+  
 
 
             // ADD PRODUCT TO CART
@@ -615,7 +638,22 @@ sortedProducts: function() {
 var sortBy = this.sortBy;
 var sortOrder = this.sortOrder;
 
-return this.products.slice().sort(function(a, b) {
+var lessons = (this.searchResults === null
+    ? this.products
+    : this.searchResults).slice();
+
+if (this.selectedTeacher) {
+    var teacher = this.teachers.find(t => t._id === this.selectedTeacher);
+
+    if (teacher) {
+        lessons = lessons.filter(product =>
+            teacher.lessonIds.includes(product.id)
+        );
+    }
+}
+
+return lessons.sort(function(a, b) {
+
 
     var result = 0;
 

@@ -1,4 +1,25 @@
 
+.teacher-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.teacher-filter label {
+    color: #800020;
+    font-weight: bold;
+}
+
+.teacher-filter select {
+    padding: 10px 15px;
+    border: 1px solid #800020;
+    border-radius: 10px;
+    background: #FFF9EC;
+    color: #800020;
+}
+
 .lesson-search {
     display: flex;
     gap: 10px;
