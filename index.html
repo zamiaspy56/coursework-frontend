@@ -44,7 +44,6 @@
         </nav>
     </header>
 
-    <!-- Decorative homepage layout: no change to Vue shopping logic -->
     <section class="hero" v-if="showProduct">
         <div class="hero-text snoopy-banner">
             <h1>choclate stays for a week</h1>
@@ -344,7 +343,7 @@
         
             <div class="school-address">
                 <h3>Snoopy Learning school</h3>
-                <p>Monday – Friday | Open</p>
+                <p>Monday - Friday | Open</p>
             </div>
         
         </div>
@@ -354,7 +353,7 @@
             <p>No worries! Please wait until spaces become available again. We regularly update our class availability and announce new openings on our website.</p>
             <h1>Opening Days & Hours</h1>
 
-              <p>Monday – Friday: Open for classes and activities
+              <p>Monday - Friday: Open for classes and activities
                 
                 Saturday & Sunday: Closed
                 
@@ -450,13 +449,10 @@ clearSearch: function() {
 
   
 
-
-            // ADD PRODUCT TO CART
             addToCart: function(product) {
                 this.cart.push(product.id);
             },
 
-            // REMOVE A PRODUCT FROM THE CART (ALL OF ITS QUANTITY)
             removeFromCart: function(id) {
                 this.cart = this.cart.filter(function(cartId) {
                     return cartId !== id;
@@ -468,7 +464,6 @@ clearSearch: function() {
                 return product.availableInventory > this.cartCount(product.id);
             },
 
-            // COUNT ITEMS IN CART
             cartCount: function(id) {
 
                 let count = 0;
@@ -493,7 +488,7 @@ clearSearch: function() {
                 });
             },
 
-            // OPEN CART FROM HEADER
+
             openCart: function() {
                 if (this.cartItemCount === 0) return;
                 this.showProduct = false;
@@ -548,7 +543,6 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
 
     
 
-    // Use PUT to synchronize the lesson availability.
     const updates = data.updatedLessons.map(lesson => {
         return fetch(
             'https://m01033520-snoopylearningschool.onrender.com/lessons/' + lesson.id,
@@ -582,7 +576,7 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
             phone: ''
         };
 
-        // Reload lesson availability from MongoDB.
+
         return fetch('https://m01033520-snoopylearningschool.onrender.com/lessons')
             .then(response => response.json())
             .then(lessons => {
@@ -615,7 +609,7 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
 
         computed: {
 
-            // DISABLE ORDER UNTIL THE CART, NAME AND PHONE ARE VALID
+
             canPlaceOrder: function() {
                 var lettersOnly = /^[A-Za-z]+$/;
                 var numbersOnly = /^[0-9]{10,}$/;
@@ -625,14 +619,13 @@ fetch('https://m01033520-snoopylearningschool.onrender.com/orders', {
                     numbersOnly.test(this.order.phone);
             },
 
-            // TOTAL ITEMS IN CART
             cartItemCount: function() {
                 return this.cart.length;
             },
 
-            // SORT PRODUCTS BY PRICE
+
             
-// SORT LESSONS
+
 sortedProducts: function() {
 
 var sortBy = this.sortBy;
